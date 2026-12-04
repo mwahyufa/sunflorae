@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X, ArrowLeft, ArrowRight, Heart, BookOpen } from "lucide-react";
+import { Menu, X, ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { chapters } from "@/lib/scrapbook";
 import { scrapbookQuery } from "@/lib/scrapbook";
 import { useQuery } from "@tanstack/react-query";
 import { MusicControl } from "./music";
 import { Botanical } from "./botanical";
+import { Butterfly } from "./butterfly";
 
 export function JournalShell({ children }: { children: React.ReactNode }) {
   const { data } = useQuery({ ...scrapbookQuery, enabled: false });
@@ -63,7 +64,7 @@ export function JournalShell({ children }: { children: React.ReactNode }) {
       {children}
       <footer className="journal-footer">
         <span>Made with care, especially for Rae.</span>
-        <Heart size={13} />
+        <Butterfly className="footer-butterfly butterfly-ink" />
         <span>A little world worth keeping.</span>
       </footer>
     </div>
@@ -85,7 +86,7 @@ export function ChapterLayout({ index, children }: { index: number; children: Re
         <p>{chapter.subtitle}</p>
         <div className="heading-ornament">
           <span />
-          <Heart size={12} />
+          <Butterfly className="heading-butterfly" />
           <span />
         </div>
       </div>
@@ -132,6 +133,7 @@ export function PaperNote({
     <div className={`paper-note ${className}`}>
       <div className="paper-tape" />
       <Botanical className="note-flower" />
+      <Butterfly className="note-butterfly" tone="sage" />
       {children}
     </div>
   );

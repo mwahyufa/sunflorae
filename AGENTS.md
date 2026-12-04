@@ -35,3 +35,4 @@ use the editor.
 - Store uploaded photographs in the private scrapbook bucket; sign only published memory photos on the server so draft photos remain private.
 - Use shared botanical, envelope, and journal components with semantic paper tokens; distinct chapters have real routes to preserve navigation and page metadata.
 - Keep mood selections only in component state; never persist or analyze emotional choices.
+- Render butterfly decorations through the shared browser-safe Butterfly component with semantic CSS tokens so envelope seals and chapter motifs stay consistent.

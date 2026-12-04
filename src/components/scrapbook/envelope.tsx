@@ -1,5 +1,6 @@
-import { Heart, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Butterfly } from "./butterfly";
 
 export function Envelope({
   name = "Rae",
@@ -32,11 +33,11 @@ export function Envelope({
       </div>
       <div className="postage-stamp">
         <span>JUST FOR YOU</span>
-        <Heart size={22} />
+        <Butterfly className="butterfly-ink" />
         <span>WITH WARMTH</span>
       </div>
       <div className="wax-seal">
-        <Heart size={24} strokeWidth={1} />
+        <Butterfly className="butterfly-ink" />
       </div>
     </div>
   );

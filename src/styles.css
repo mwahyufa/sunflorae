@@ -46,6 +46,10 @@
   --gold: oklch(0.675 0.075 82);
   --petal: oklch(0.958 0.029 86);
   --lavender: oklch(0.65 0.04 312);
+  --butterfly-rose: oklch(0.77 0.08 18);
+  --butterfly-sage: oklch(0.74 0.052 165);
+  --butterfly-gold: oklch(0.81 0.078 81);
+  --butterfly-ink: oklch(0.46 0.043 41);
   --destructive: oklch(0.51 0.14 26);
   --envelope: oklch(0.907 0.04 82);
   --envelope-light: oklch(0.937 0.034 86);
@@ -488,6 +492,180 @@ h3 {
 }
 .botanical {
   pointer-events: none;
+}
+.butterfly {
+  --wing-color: var(--butterfly-rose);
+  display: block;
+  width: 60px;
+  aspect-ratio: 6 / 5;
+  flex-shrink: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.butterfly-sage {
+  --wing-color: var(--butterfly-sage);
+}
+.butterfly-gold {
+  --wing-color: var(--butterfly-gold);
+}
+.butterfly-upper,
+.butterfly-lower {
+  fill: var(--wing-color);
+  stroke: var(--butterfly-ink);
+  stroke-width: 1;
+}
+.butterfly-lower {
+  fill: color-mix(in oklch, var(--wing-color) 65%, var(--paper));
+}
+.butterfly-veins,
+.butterfly-antennae {
+  stroke: var(--butterfly-ink);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+.butterfly-veins {
+  opacity: 0.55;
+}
+.butterfly-markings {
+  stroke: var(--paper);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.butterfly-body {
+  fill: var(--butterfly-ink);
+}
+.butterfly-ink .butterfly-upper,
+.butterfly-ink .butterfly-lower {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.butterfly-ink .butterfly-body {
+  fill: currentColor;
+}
+.butterfly-ink .butterfly-antennae {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.butterfly-ink .butterfly-veins,
+.butterfly-ink .butterfly-markings {
+  display: none;
+}
+.postage-stamp .butterfly {
+  width: 28px;
+  height: 24px;
+}
+.wax-seal .butterfly {
+  width: 32px;
+  height: 27px;
+}
+.care-stamp .butterfly {
+  width: 28px;
+  height: 24px;
+}
+.footer-butterfly {
+  width: 20px;
+  height: 17px;
+}
+.heading-butterfly {
+  width: 38px;
+  height: 32px;
+  transform: rotate(-8deg);
+}
+.hint-butterfly {
+  width: 34px;
+  height: 28px;
+}
+.opening-butterfly-left,
+.opening-butterfly-right,
+.opening-butterfly-low {
+  position: absolute;
+  z-index: 1;
+  filter: drop-shadow(0 3px 2px var(--shadow-ink));
+}
+.opening-butterfly-left {
+  width: 95px;
+  left: 13%;
+  top: 18%;
+  transform: rotate(-23deg);
+}
+.opening-butterfly-right {
+  width: 82px;
+  right: 10%;
+  top: 44%;
+  transform: rotate(22deg);
+}
+.opening-butterfly-low {
+  width: 48px;
+  right: 19%;
+  bottom: 13%;
+  transform: rotate(-17deg);
+}
+.butterfly-alight .butterfly-wings {
+  transform-origin: 60px 50px;
+  animation: butterfly-fold 7s ease-in-out infinite;
+}
+.opening-butterfly-right .butterfly-wings {
+  animation-delay: -3s;
+}
+.note-butterfly {
+  position: absolute;
+  width: 43px;
+  right: -10px;
+  bottom: 138px;
+  transform: rotate(-22deg);
+}
+.polaroid-butterfly {
+  position: absolute;
+  width: 68px;
+  right: -22px;
+  top: -20px;
+  z-index: 6;
+  transform: rotate(21deg);
+  filter: drop-shadow(0 2px 2px var(--shadow-ink));
+}
+@keyframes butterfly-fold {
+  0%,
+  40%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.86);
+  }
+  60% {
+    transform: scaleX(1);
+  }
+  70% {
+    transform: scaleX(0.91);
+  }
+}
+@media (max-width: 600px) {
+  .opening-butterfly-left {
+    width: 47px;
+    left: 4%;
+    top: 13%;
+  }
+  .opening-butterfly-right {
+    width: 52px;
+    right: 2%;
+    top: 43%;
+  }
+  .opening-butterfly-low {
+    width: 32px;
+    right: 6%;
+    bottom: 13%;
+  }
+  .note-butterfly {
+    width: 33px;
+    right: -8px;
+    bottom: 99px;
+  }
+  .polaroid-butterfly {
+    width: 53px;
+    right: -13px;
+    top: -17px;
+  }
 }
 .botanical-stems {
   stroke: var(--olive);

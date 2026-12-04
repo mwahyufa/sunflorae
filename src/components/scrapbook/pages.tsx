@@ -24,6 +24,7 @@ import { scrapbookQuery, chapters } from "@/lib/scrapbook";
 import flowersAsset from "@/assets/rae-flowers.asset.json";
 import { Botanical, GardenFlower } from "./botanical";
 import { Envelope } from "./envelope";
+import { Butterfly } from "./butterfly";
 import { ChapterLayout, PaperNote } from "./journal";
 
 export function OpeningPage() {
@@ -48,6 +49,9 @@ export function OpeningPage() {
         </div>
         <Botanical className="opening-botanical-left" />
         <Botanical className="opening-botanical-right" variety={1} />
+        <Butterfly className="opening-butterfly-left butterfly-alight" tone="sage" />
+        <Butterfly className="opening-butterfly-right butterfly-alight" />
+        <Butterfly className="opening-butterfly-low" tone="gold" />
         <div className="opening-intro">
           <p className="handwriting intro-note">A little thought. A lot of care.</p>
           <h1>
@@ -67,7 +71,7 @@ export function OpeningPage() {
           <Envelope name={name} opening={opening} />
           <div className="care-stamp">
             <span>MADE WITH</span>
-            <Heart size={22} strokeWidth={1} />
+            <Butterfly className="butterfly-ink" />
             <span>THOUGHT & CARE</span>
           </div>
         </div>
@@ -86,7 +90,7 @@ export function OpeningPage() {
         </div>
       </section>
       <div className="first-page-hint">
-        <Leaf size={18} />
+        <Butterfly className="hint-butterfly" tone="sage" />
         <p>Some things are better when they’re made just for you.</p>
         <span className="handwriting">This is one of them.</span>
       </div>
@@ -120,6 +124,7 @@ export function WelcomePage() {
           <img src={flowersAsset.url} alt="A little collection of delicate spring flowers" />
           <p className="handwriting">a little beauty in the ordinary</p>
           <Botanical className="polaroid-botanical" />
+          <Butterfly className="polaroid-butterfly" />
         </div>
       </div>
       <nav className="chapter-directory" aria-label="Your little collection">
