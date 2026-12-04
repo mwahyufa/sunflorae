@@ -1,23 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router';
+import { scrapbookQuery } from '@/lib/scrapbook';
+import { OpeningPage } from '@/components/scrapbook/pages';
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+export const Route = createFileRoute('/')({
+  loader: ({ context }) => context.queryClient.ensureQueryData(scrapbookQuery),
+  head: () => ({ meta: [
+    { title: 'Dear Rae — Something Little, Just for You' },
+    { name: 'description', content: 'An unexpected little gift: a vintage envelope with letters, wishes, and thoughtful surprises for Rae.' },
+    { property: 'og:title', content: 'Dear Rae — Something Little, Just for You' },
+    { property: 'og:description', content: 'An unexpected little gift: a vintage envelope with letters, wishes, and thoughtful surprises for Rae.' },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
+  component: OpeningPage,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

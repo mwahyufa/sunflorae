@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ASmileRouteImport } from './routes/a-smile'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BucketListRouteImport } from './routes/bucket-list'
+import { Route as FinalRouteImport } from './routes/final'
+import { Route as GardenRouteImport } from './routes/garden'
+import { Route as LetterRouteImport } from './routes/letter'
+import { Route as LittleThingsRouteImport } from './routes/little-things'
+import { Route as MemoriesRouteImport } from './routes/memories'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SurprisesRouteImport } from './routes/surprises'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ASmileRoute = ASmileRouteImport.update({
+  id: '/a-smile',
+  path: '/a-smile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BucketListRoute = BucketListRouteImport.update({
+  id: '/bucket-list',
+  path: '/bucket-list',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinalRoute = FinalRouteImport.update({
+  id: '/final',
+  path: '/final',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GardenRoute = GardenRouteImport.update({
+  id: '/garden',
+  path: '/garden',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LetterRoute = LetterRouteImport.update({
+  id: '/letter',
+  path: '/letter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LittleThingsRoute = LittleThingsRouteImport.update({
+  id: '/little-things',
+  path: '/little-things',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MemoriesRoute = MemoriesRouteImport.update({
+  id: '/memories',
+  path: '/memories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SurprisesRoute = SurprisesRouteImport.update({
+  id: '/surprises',
+  path: '/surprises',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-smile': typeof ASmileRoute
+  '/admin': typeof AdminRoute
+  '/bucket-list': typeof BucketListRoute
+  '/final': typeof FinalRoute
+  '/garden': typeof GardenRoute
+  '/letter': typeof LetterRoute
+  '/little-things': typeof LittleThingsRoute
+  '/memories': typeof MemoriesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/surprises': typeof SurprisesRoute
+  '/welcome': typeof WelcomeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-smile': typeof ASmileRoute
+  '/admin': typeof AdminRoute
+  '/bucket-list': typeof BucketListRoute
+  '/final': typeof FinalRoute
+  '/garden': typeof GardenRoute
+  '/letter': typeof LetterRoute
+  '/little-things': typeof LittleThingsRoute
+  '/memories': typeof MemoriesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/surprises': typeof SurprisesRoute
+  '/welcome': typeof WelcomeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-smile': typeof ASmileRoute
+  '/admin': typeof AdminRoute
+  '/bucket-list': typeof BucketListRoute
+  '/final': typeof FinalRoute
+  '/garden': typeof GardenRoute
+  '/letter': typeof LetterRoute
+  '/little-things': typeof LittleThingsRoute
+  '/memories': typeof MemoriesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/surprises': typeof SurprisesRoute
+  '/welcome': typeof WelcomeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/a-smile'
+    | '/admin'
+    | '/bucket-list'
+    | '/final'
+    | '/garden'
+    | '/letter'
+    | '/little-things'
+    | '/memories'
+    | '/reset-password'
+    | '/surprises'
+    | '/welcome'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/a-smile'
+    | '/admin'
+    | '/bucket-list'
+    | '/final'
+    | '/garden'
+    | '/letter'
+    | '/little-things'
+    | '/memories'
+    | '/reset-password'
+    | '/surprises'
+    | '/welcome'
+  id:
+    | '__root__'
+    | '/'
+    | '/a-smile'
+    | '/admin'
+    | '/bucket-list'
+    | '/final'
+    | '/garden'
+    | '/letter'
+    | '/little-things'
+    | '/memories'
+    | '/reset-password'
+    | '/surprises'
+    | '/welcome'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ASmileRoute: typeof ASmileRoute
+  AdminRoute: typeof AdminRoute
+  BucketListRoute: typeof BucketListRoute
+  FinalRoute: typeof FinalRoute
+  GardenRoute: typeof GardenRoute
+  LetterRoute: typeof LetterRoute
+  LittleThingsRoute: typeof LittleThingsRoute
+  MemoriesRoute: typeof MemoriesRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SurprisesRoute: typeof SurprisesRoute
+  WelcomeRoute: typeof WelcomeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/a-smile': {
+      id: '/a-smile'
+      path: '/a-smile'
+      fullPath: '/a-smile'
+      preLoaderRoute: typeof ASmileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bucket-list': {
+      id: '/bucket-list'
+      path: '/bucket-list'
+      fullPath: '/bucket-list'
+      preLoaderRoute: typeof BucketListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/final': {
+      id: '/final'
+      path: '/final'
+      fullPath: '/final'
+      preLoaderRoute: typeof FinalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/garden': {
+      id: '/garden'
+      path: '/garden'
+      fullPath: '/garden'
+      preLoaderRoute: typeof GardenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/letter': {
+      id: '/letter'
+      path: '/letter'
+      fullPath: '/letter'
+      preLoaderRoute: typeof LetterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/little-things': {
+      id: '/little-things'
+      path: '/little-things'
+      fullPath: '/little-things'
+      preLoaderRoute: typeof LittleThingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/memories': {
+      id: '/memories'
+      path: '/memories'
+      fullPath: '/memories'
+      preLoaderRoute: typeof MemoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/surprises': {
+      id: '/surprises'
+      path: '/surprises'
+      fullPath: '/surprises'
+      preLoaderRoute: typeof SurprisesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ASmileRoute: ASmileRoute,
+  AdminRoute: AdminRoute,
+  BucketListRoute: BucketListRoute,
+  FinalRoute: FinalRoute,
+  GardenRoute: GardenRoute,
+  LetterRoute: LetterRoute,
+  LittleThingsRoute: LittleThingsRoute,
+  MemoriesRoute: MemoriesRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SurprisesRoute: SurprisesRoute,
+  WelcomeRoute: WelcomeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

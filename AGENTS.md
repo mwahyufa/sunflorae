@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Scrapbook architecture
+- Keep all public scrapbook reads in the shared server function and Query loader; it uses published-only RLS reads so every chapter sees the same safe content.
+- Keep editor permissions in user_roles, assigned only after verified owner-email authentication; client guards are presentation, database and storage policies enforce authorization.
+- Store uploaded photographs in the private scrapbook bucket; sign only published memory photos on the server so draft photos remain private.
+- Use shared botanical, envelope, and journal components with semantic paper tokens; distinct chapters have real routes to preserve navigation and page metadata.
+- Keep mood selections only in component state; never persist or analyze emotional choices.

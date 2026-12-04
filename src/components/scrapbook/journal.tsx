@@ -1,0 +1,32 @@
+import { useState } from 'react';
+import { Link, useRouterState } from '@tanstack/react-router';
+import { Menu, X, ArrowLeft, ArrowRight, Heart, BookOpen } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { chapters } from '@/lib/scrapbook';
+import { scrapbookQuery } from '@/lib/scrapbook';
+import { useQuery } from '@tanstack/react-query';
+import { MusicControl } from './music';
+import { Botanical } from './botanical';
+
+export function JournalShell({ children }: { children: React.ReactNode }) {
+  const { data } = useQuery({ ...scrapbookQuery, enabled: false });
+  const settings = data?.site_settings[0];
+  const [menu,setMenu]=useState(false);
+  const path=useRouterState({select:s=>s.location.pathname});
+  return <div className="scrapbook-world">
+    <header className="journal-header"><Link to="/" className="wordmark">{settings?.site_title?.toLowerCase()??'dear rae'}<span>{settings?.tagline?.toUpperCase()??'A LITTLE WORLD, JUST FOR YOU'}</span></Link><span className="header-dedication">A collection of little things, with love & care</span><div className="header-tools"><MusicControl/><Button variant="tool" size="icon" onClick={()=>setMenu(!menu)} aria-label={menu?'Close the page index':'Open the page index'} aria-expanded={menu} title="The page index">{menu?<X/>:<Menu/>}</Button></div></header>
+    {menu&&<nav className="page-index" aria-label="Scrapbook pages"><p className="handwriting">Let’s find a little page…</p><Link to="/" onClick={()=>setMenu(false)}><span>00</span>The envelope</Link>{chapters.map((c,i)=><Link key={c.path} to={c.path} onClick={()=>setMenu(false)} data-active={path===c.path}><span>{String(i+1).padStart(2,'0')}</span>{c.short}<ArrowRight size={15}/></Link>)}<Link to="/admin" onClick={()=>setMenu(false)} className="editor-link">Private editor</Link></nav>}
+    {children}
+    <footer className="journal-footer"><span>Made with care, especially for Rae.</span><Heart size={13}/><span>A little world worth keeping.</span></footer>
+  </div>;
+}
+
+export function ChapterLayout({ index, children }: { index: number; children: React.ReactNode }) {
+  const chapter=chapters[index]; if(!chapter) return null;
+  const previous=chapters[index-1]; const next=chapters[index+1];
+  return <main className="chapter-page"><div className="chapter-heading"><span className="eyebrow">PAGE {String(index+1).padStart(2,'0')} · A LITTLE WORLD JUST FOR YOU</span><h1>{chapter.title}</h1><p>{chapter.subtitle}</p><div className="heading-ornament"><span/><Heart size={12}/><span/></div></div><div className="chapter-content">{children}</div><nav className="page-turns" aria-label="Turn the page"><Button variant="ink" asChild><Link to={previous?.path??'/'}><ArrowLeft/>{previous?.short??'The envelope'}</Link></Button><span><BookOpen size={16}/>{String(index+1).padStart(2,'0')} / 09</span>{next?<Button variant="ink" asChild><Link to={next.path}>{next.short}<ArrowRight/></Link></Button>:<Button variant="ink" asChild><Link to="/">The beginning<ArrowRight/></Link></Button>}</nav></main>;
+}
+
+export function PaperNote({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  return <div className={`paper-note ${className}`}><div className="paper-tape"/><Botanical className="note-flower"/>{children}</div>;
+}
