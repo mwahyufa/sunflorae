@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Plus, Save, Trash2, LogOut, Eye, ArrowRight } from "lucide-react";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { contentTables, validatePhoto, type ContentTable } from "@/lib/scrapbook";
@@ -179,7 +178,7 @@ export function EditorPage() {
     }
     setBusy(false);
   }
-  async function social(provider: "google" | "lovable") {
+  async function social(provider: "google") {
     setBusy(true);
     const result = await lovable.auth.signInWithOAuth(provider, {
       redirect_uri: `${window.location.origin}/admin`,
@@ -419,10 +418,6 @@ export function EditorPage() {
                 <Button variant="outline" disabled={busy} onClick={() => void social("google")}>
                   <GoogleMark />
                   Continue with Google
-                </Button>
-                <Button variant="outline" disabled={busy} onClick={() => void social("lovable")}>
-                  <LovableMark />
-                  Continue with Lovable
                 </Button>
               </div>
               <Button
