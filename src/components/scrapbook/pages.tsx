@@ -21,7 +21,7 @@ import {
 import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
 import { scrapbookQuery, chapters } from "@/lib/scrapbook";
-import flowersAsset from "@/assets/rae-flowers.asset.json";
+import welcomePhotoAsset from "@/assets/rae-welcome-portrait.jpg.asset.json";
 import { Botanical, GardenFlower } from "./botanical";
 import { Envelope } from "./envelope";
 import { Butterfly } from "./butterfly";
@@ -121,7 +121,13 @@ export function WelcomePage() {
         </div>
         <div className="polaroid welcome-photo">
           <div className="paper-tape" />
-          <img src={flowersAsset.url} alt="A little collection of delicate spring flowers" />
+          <img
+            src={welcomePhotoAsset.url}
+            alt="A smiling portrait in front of a colourful wall of doodles"
+            width={2000}
+            height={2000}
+            fetchPriority="high"
+          />
           <p className="handwriting">a little beauty in the ordinary</p>
           <Botanical className="polaroid-botanical" />
           <Butterfly className="polaroid-butterfly" />
