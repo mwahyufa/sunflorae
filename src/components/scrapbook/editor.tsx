@@ -107,7 +107,6 @@ export function EditorPage() {
   const [auth, setAuth] = useState<"loading" | "signed-out" | "denied" | "admin">("loading");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [signUp, setSignUp] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState(false);
@@ -163,16 +162,8 @@ export function EditorPage() {
     setBusy(true);
     report("");
     try {
-      const result = signUp
-        ? await supabase.auth.signUp({
-            email,
-            password,
-            options: { emailRedirectTo: `${window.location.origin}/admin` },
-          })
-        : await supabase.auth.signInWithPassword({ email, password });
+      const result = await supabase.auth.signInWithPassword({ email, password });
       if (result.error) report(result.error.message, true);
-      else if (signUp && !result.data.session)
-        report("Check your email to confirm your account, then return here to sign in.");
     } catch {
       report("Sign-in couldn’t finish. Please try again.", true);
     }
@@ -213,14 +204,12 @@ export function EditorPage() {
     const changes = (() => {
       switch (table) {
         case "site_settings":
-          return supabase
-            .from("site_settings")
-            .update({
-              ...base,
-              site_title: text("site_title"),
-              recipient_name: text("recipient_name"),
-              tagline: text("tagline"),
-            });
+          return supabase.from("site_settings").update({
+            ...base,
+            site_title: text("site_title"),
+            recipient_name: text("recipient_name"),
+            tagline: text("tagline"),
+          });
         case "love_letters":
           return supabase
             .from("love_letters")
@@ -230,40 +219,34 @@ export function EditorPage() {
             .from("love_reasons")
             .update({ ...base, message: text("message"), category: text("category") });
         case "memories":
-          return supabase
-            .from("memories")
-            .update({
-              ...base,
-              title: text("title"),
-              description: text("description"),
-              memory_date: text("memory_date") || null,
-              location: text("location") || null,
-              category: text("category") || null,
-              image_url: text("image_url") || null,
-            });
+          return supabase.from("memories").update({
+            ...base,
+            title: text("title"),
+            description: text("description"),
+            memory_date: text("memory_date") || null,
+            location: text("location") || null,
+            category: text("category") || null,
+            image_url: text("image_url") || null,
+          });
         case "flowers":
-          return supabase
-            .from("flowers")
-            .update({
-              ...base,
-              flower_name: text("flower_name"),
-              flower_type: text("flower_type"),
-              message: text("message"),
-            });
+          return supabase.from("flowers").update({
+            ...base,
+            flower_name: text("flower_name"),
+            flower_type: text("flower_type"),
+            message: text("message"),
+          });
         case "comfort_notes":
           return supabase
             .from("comfort_notes")
             .update({ ...base, mood_category: text("mood_category"), message: text("message") });
         case "bucket_list":
-          return supabase
-            .from("bucket_list")
-            .update({
-              ...base,
-              title: text("title"),
-              category: text("category"),
-              description: text("description"),
-              is_completed: Boolean(row["is_completed"]),
-            });
+          return supabase.from("bucket_list").update({
+            ...base,
+            title: text("title"),
+            category: text("category"),
+            description: text("description"),
+            is_completed: Boolean(row["is_completed"]),
+          });
         case "surprises":
           return supabase
             .from("surprises")
@@ -369,13 +352,7 @@ export function EditorPage() {
       <main className="admin-page">
         <div className="admin-auth">
           <span className="eyebrow">THE PRIVATE LITTLE DESK</span>
-          <h1>
-            {auth === "denied"
-              ? "This desk is private."
-              : signUp
-                ? "Create your editor account"
-                : "Welcome back."}
-          </h1>
+          <h1>{auth === "denied" ? "This desk is private." : "Welcome back."}</h1>
           {auth === "denied" ? (
             <>
               <p>Your account doesn’t have permission to edit this scrapbook.</p>
@@ -404,13 +381,13 @@ export function EditorPage() {
                     required
                     minLength={8}
                     type="password"
-                    autoComplete={signUp ? "new-password" : "current-password"}
+                    autoComplete="current-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   />
                 </label>
                 <Button variant="paper" type="submit" disabled={busy}>
-                  {busy ? "One little moment…" : signUp ? "Create account" : "Sign in"}
+                  {busy ? "One little moment…" : "Sign in"}
                   <ArrowRight />
                 </Button>
               </form>
@@ -420,15 +397,6 @@ export function EditorPage() {
                   Continue with Google
                 </Button>
               </div>
-              <Button
-                variant="ink"
-                onClick={() => {
-                  setSignUp(!signUp);
-                  report("");
-                }}
-              >
-                {signUp ? "Already have an account? Sign in" : "Create your editor account"}
-              </Button>
               <Button variant="ink" disabled={busy} onClick={() => void resetPassword()}>
                 Forgot your password?
               </Button>
