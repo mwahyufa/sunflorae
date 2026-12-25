@@ -1,3 +1,30 @@
+function SunflowerHead() {
+  return (
+    <g className="sunflower-head">
+      {Array.from({ length: 16 }, (_, i) => (
+        <path
+          key={i}
+          className="sunflower-petal"
+          transform={`rotate(${i * 22.5})`}
+          d="M-4-10C-10-19-7-28 0-35C7-28 10-19 4-10Z"
+        />
+      ))}
+      <circle className="sunflower-center" r="13" />
+      <circle className="sunflower-center-ring" r="10" />
+      {Array.from({ length: 8 }, (_, i) => (
+        <circle
+          key={i}
+          className="sunflower-seed"
+          cx={7 * Math.cos((i * Math.PI) / 4)}
+          cy={7 * Math.sin((i * Math.PI) / 4)}
+          r="1.1"
+        />
+      ))}
+      <circle className="sunflower-seed" r="1.5" />
+    </g>
+  );
+}
+
 export function Botanical({
   className = "",
   variety = 0,
@@ -28,63 +55,23 @@ export function Botanical({
         { x: 23, y: 229, s: 0.55 },
       ].map((f, i) => (
         <g key={i} transform={`translate(${f.x} ${f.y}) scale(${f.s}) rotate(${i * 31})`}>
-          {Array.from({ length: 8 }, (_, p) => (
-            <path
-              key={p}
-              transform={`rotate(${p * 45})`}
-              className={i % 2 === 0 ? "botanical-petal" : "botanical-petal rose-petal"}
-              d="M0 0C-13-6-18-25-8-31C2-37 11-24 8-13C7-6 3-2 0 0Z"
-            />
-          ))}
-          <circle className="flower-center" r="7" />
-          <path className="flower-detail" d="M-3-3L3 3M-3 3L3-3M0-5V5M-5 0H5" />
+          <SunflowerHead />
         </g>
       ))}
     </svg>
   );
 }
 
-export function GardenFlower({ type = "daisy" }: { type?: string }) {
+export function GardenFlower() {
   return (
-    <svg className={`garden-flower flower-${type}`} viewBox="0 0 120 200" aria-hidden="true">
+    <svg className="garden-flower flower-sunflower" viewBox="0 0 120 200" aria-hidden="true">
       <path className="garden-stem" d="M60 195Q55 140 60 70" />
       <path
         className="garden-leaf"
         d="M59 151Q22 147 21 119Q55 122 59 151M58 175Q95 160 99 137Q65 140 58 175"
       />
-      <g className="flower-head">
-        {type === "tulip" ? (
-          <path
-            className="garden-petal rose-petal"
-            d="M60 91C24 83 27 43 33 33L50 47L60 28L70 47L87 33C95 69 85 86 60 91Z"
-          />
-        ) : type === "lavender" ? (
-          Array.from({ length: 7 }, (_, i) => (
-            <ellipse
-              className="garden-petal lavender-petal"
-              key={i}
-              cx={i % 2 ? 53 : 66}
-              cy={30 + i * 8}
-              rx="9"
-              ry="6"
-            />
-          ))
-        ) : (
-          <>
-            {Array.from({ length: type === "rose" ? 7 : 10 }, (_, i) => (
-              <ellipse
-                className={`garden-petal ${type === "rose" || type === "cosmos" ? "rose-petal" : ""}`}
-                key={i}
-                cx="60"
-                cy="46"
-                rx="10"
-                ry="24"
-                transform={`rotate(${i * (type === "rose" ? 51.4 : 36)} 60 65)`}
-              />
-            ))}
-            <circle className="flower-center" cx="60" cy="65" r="11" />
-          </>
-        )}
+      <g className="flower-head" transform="translate(60 65) scale(1.25)">
+        <SunflowerHead />
       </g>
     </svg>
   );

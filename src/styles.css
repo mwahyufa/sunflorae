@@ -45,6 +45,10 @@
   --olive: oklch(0.455 0.046 125);
   --gold: oklch(0.675 0.075 82);
   --petal: oklch(0.958 0.029 86);
+  --sunflower-petal: oklch(0.83 0.135 86);
+  --sunflower-outline: oklch(0.65 0.105 74);
+  --sunflower-center: oklch(0.40 0.058 48);
+  --sunflower-seed: oklch(0.72 0.075 76);
   --lavender: oklch(0.65 0.04 312);
   --butterfly-rose: oklch(0.77 0.08 18);
   --butterfly-sage: oklch(0.74 0.052 165);
@@ -675,6 +679,27 @@ h3 {
 .botanical-leaves {
   fill: var(--olive);
   fill-opacity: 0.25;
+}
+.sunflower-petal {
+  fill: var(--sunflower-petal);
+  stroke: var(--sunflower-outline);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+.sunflower-center {
+  fill: var(--sunflower-center);
+  stroke: var(--sunflower-outline);
+  stroke-width: 1;
+}
+.sunflower-center-ring {
+  fill: none;
+  stroke: var(--sunflower-seed);
+  stroke-width: 0.6;
+  opacity: 0.65;
+}
+.sunflower-seed {
+  fill: var(--sunflower-seed);
+  opacity: 0.8;
 }
 .botanical-petal {
   fill: var(--petal);

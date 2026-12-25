@@ -422,7 +422,7 @@ export function GardenPage() {
             }}
             aria-label={`Pick ${f.flower_name}`}
           >
-            <GardenFlower type={f.flower_type} />
+            <GardenFlower />
             <span>{f.flower_name}</span>
           </Button>
         ))}
