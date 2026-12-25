@@ -237,9 +237,9 @@ export function GalleryPage() {
                       </span>
                     )}
                   </div>
-                  <span className="handwriting gallery-card-caption">
-                    {item.caption || item.filename}
-                  </span>
+                  {item.caption && (
+                    <span className="handwriting gallery-card-caption">{item.caption}</span>
+                  )}
                   <span className="gallery-card-meta">
                     {formatGallerySize(item.byte_size)} · Original
                   </span>
@@ -267,7 +267,7 @@ export function GalleryPage() {
             <Dialog.Overlay className="lightbox-overlay" />
             <Dialog.Content className="gallery-lightbox">
               <Dialog.Title className="handwriting">
-                {active?.caption || active?.filename}
+                {active?.caption || "A little original"}
               </Dialog.Title>
               <Dialog.Description>An original, kept at its uploaded quality.</Dialog.Description>
               {active && (
@@ -276,7 +276,7 @@ export function GalleryPage() {
                     <GalleryMedia key={active.id} item={active} full />
                   </div>
                   <p className="gallery-card-meta">
-                    {active.filename} · {formatGallerySize(active.byte_size)}
+                    {formatGallerySize(active.byte_size)} · Original
                   </p>
                   {active.url && (
                     <a
