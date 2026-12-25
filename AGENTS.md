@@ -37,4 +37,4 @@ use the editor.
 - Keep the shared film library in one table with separate watched and watchlist flags, so a title exists once and moves between lists by flipping flags; editor-only database policies guard every change.
 - Render butterfly decorations through the shared browser-safe Butterfly component with semantic CSS tokens so envelope seals and chapter motifs stay consistent.
 
-- Keep the gallery separate from public chapters: owner-scoped rows and private originals enforce access, with bounded cursor pages and direct chunked uploads to avoid loading large media through the app server.
+- Keep gallery reads public for saved items, with owner-only writes and storage policies that expose only attached originals; use bounded cursor pages and direct chunked uploads to avoid loading large media through the app server.

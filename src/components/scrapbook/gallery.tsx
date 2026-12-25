@@ -3,7 +3,7 @@ import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-q
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Camera, Film, ImagePlus, LockKeyhole, X, ExternalLink, Trash2 } from "lucide-react";
+import { Camera, Film, ImagePlus, X, ExternalLink, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsEditor } from "@/hooks/use-editor";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,7 +11,6 @@ import { getGallery } from "@/lib/gallery.functions";
 import { uploadGalleryFile } from "@/lib/gallery-upload";
 import { formatGallerySize, type GalleryItem } from "@/lib/gallery";
 import { Butterfly } from "./butterfly";
-import { PaperNote } from "./journal";
 
 export function GalleryPage() {
   const isEditor = useIsEditor();
@@ -26,20 +25,13 @@ export function GalleryPage() {
   const input = useRef<HTMLInputElement>(null);
   const controller = useRef<AbortController | null>(null);
   const gallery = useInfiniteQuery({
-    queryKey: ["private-gallery"],
+    queryKey: ["gallery"],
     queryFn: ({ pageParam }) => read({ data: { cursor: pageParam } }),
     initialPageParam: null as { created_at: string; id: string } | null,
     getNextPageParam: (last) => last.next ?? undefined,
-    enabled: isEditor,
     staleTime: 10 * 60 * 1000,
     gcTime: 0,
   });
-  useEffect(() => {
-    if (!isEditor) {
-      setActive(null);
-      queryClient.removeQueries({ queryKey: ["private-gallery"] });
-    }
-  }, [isEditor, queryClient]);
   useEffect(() => () => controller.current?.abort(), []);
   const uploads = useMutation({
     mutationFn: async (files: File[]) => {
@@ -54,7 +46,7 @@ export function GalleryPage() {
         try {
           await uploadGalleryFile(file, setProgress, signal);
           saved++;
-          await queryClient.invalidateQueries({ queryKey: ["private-gallery"] });
+          await queryClient.invalidateQueries({ queryKey: ["gallery"] });
         } catch (error) {
           errors.push(
             `${file.name}: ${error instanceof Error ? error.message : "Please try again."}`,
@@ -64,7 +56,7 @@ export function GalleryPage() {
       controller.current = null;
       setCurrent("");
       setStatus(
-        `${saved} ${saved === 1 ? "original" : "originals"} saved privately.${signal.aborted ? " Upload stopped." : ""}${errors.length ? ` ${errors.join(" ")}` : ""}`,
+        `${saved} ${saved === 1 ? "original" : "originals"} saved to the gallery.${signal.aborted ? " Upload stopped." : ""}${errors.length ? ` ${errors.join(" ")}` : ""}`,
       );
     },
     onError: () => setStatus("Your uploads could not finish. Please try again."),
@@ -83,7 +75,7 @@ export function GalleryPage() {
     },
     onSuccess: async () => {
       setStatus("Caption saved.");
-      await queryClient.invalidateQueries({ queryKey: ["private-gallery"] });
+      await queryClient.invalidateQueries({ queryKey: ["gallery"] });
     },
     onError: () => setStatus("Your caption could not be saved. Please try again."),
   });
@@ -105,7 +97,7 @@ export function GalleryPage() {
     onSuccess: async () => {
       setActive(null);
       setStatus("The original was removed from your gallery.");
-      await queryClient.invalidateQueries({ queryKey: ["private-gallery"] });
+      await queryClient.invalidateQueries({ queryKey: ["gallery"] });
     },
     onError: (error) => setStatus(error.message),
   });
@@ -118,7 +110,7 @@ export function GalleryPage() {
   return (
     <main className="chapter-page gallery-page">
       <div className="chapter-heading">
-        <span className="eyebrow">A PRIVATE LITTLE COLLECTION</span>
+        <span className="eyebrow">A LITTLE COLLECTION, KEPT WITH CARE</span>
         <h1>Her gallery</h1>
         <p>Photographs, little films, and all the beauty you want to keep.</p>
         <div className="heading-ornament">
@@ -128,26 +120,16 @@ export function GalleryPage() {
         </div>
       </div>
       <div className="chapter-content">
-        {!isEditor ? (
-          <PaperNote className="gallery-locked">
-            <LockKeyhole size={28} strokeWidth={1} />
-            <h2 className="handwriting">Just for your eyes.</h2>
-            <p>
-              Her photos and videos are private. Sign in with your editor account to open this
-              collection.
-            </p>
-            <Button variant="paper" asChild>
-              <Link to="/admin">Go to the private desk</Link>
-            </Button>
-          </PaperNote>
-        ) : (
-          <>
-            <div className="gallery-topline">
-              <span>
-                <LockKeyhole size={15} /> Only you can view this collection
-              </span>
+        <>
+          <div className="gallery-topline">
+            <span>A collection to share with Rae</span>
+            {isEditor ? (
               <Link to="/admin">Back to your desk</Link>
-            </div>
+            ) : (
+              <Link to="/admin">Sign in to add photos & videos</Link>
+            )}
+          </div>
+          {isEditor && (
             <section
               className={`gallery-upload ${dragging ? "gallery-dragging" : ""}`}
               aria-label="Upload originals"
@@ -204,75 +186,79 @@ export function GalleryPage() {
                 </div>
               )}
             </section>
-            <p className="gallery-status" role="status">
-              {status}
-            </p>
-            <div className="gallery-section-title">
-              <h2 className="handwriting">Kept with care</h2>
-              <span className="eyebrow">
-                {items.length}
-                {gallery.hasNextPage ? "+" : ""} ORIGINALS
-              </span>
-            </div>
-            {gallery.isPending ? (
-              <p>Opening your collection…</p>
-            ) : gallery.isError ? (
-              <div>
-                <p>Your collection could not be opened.</p>
-                <Button variant="ink" onClick={() => void gallery.refetch()}>
-                  Try again
-                </Button>
-              </div>
-            ) : items.length === 0 ? (
-              <div className="gallery-empty">
-                <Camera size={36} strokeWidth={1} />
-                <p className="handwriting">Her first little frame belongs here.</p>
-                <p>Upload your own photographs and videos. Nothing is added for you.</p>
-              </div>
-            ) : (
-              <div className="gallery-grid">
-                {items.map((item, index) => (
-                  <Button
-                    variant="tool"
-                    className="gallery-card"
-                    key={item.id}
-                    onClick={() => {
-                      setActive(item);
-                      setCaption(item.caption);
-                      setStatus("");
-                    }}
-                  >
-                    <div className="gallery-card-media">
-                      <GalleryMedia item={item} first={index === 0} />
-                      {item.mime_type.startsWith("video/") && (
-                        <span className="gallery-video-tag">
-                          <Film size={13} /> VIDEO
-                        </span>
-                      )}
-                    </div>
-                    <span className="handwriting gallery-card-caption">
-                      {item.caption || item.filename}
-                    </span>
-                    <span className="gallery-card-meta">
-                      {formatGallerySize(item.byte_size)} · Original
-                    </span>
-                  </Button>
-                ))}
-              </div>
-            )}
-            {gallery.hasNextPage && (
-              <Button
-                variant="paper"
-                disabled={gallery.isFetchingNextPage}
-                onClick={() => void gallery.fetchNextPage()}
-              >
-                {gallery.isFetchingNextPage ? "Opening more…" : "Show more originals"}
+          )}
+          <p className="gallery-status" role="status">
+            {status}
+          </p>
+          <div className="gallery-section-title">
+            <h2 className="handwriting">Kept with care</h2>
+            <span className="eyebrow">
+              {items.length}
+              {gallery.hasNextPage ? "+" : ""} ORIGINALS
+            </span>
+          </div>
+          {gallery.isPending ? (
+            <p>Opening your collection…</p>
+          ) : gallery.isError ? (
+            <div>
+              <p>Your collection could not be opened.</p>
+              <Button variant="ink" onClick={() => void gallery.refetch()}>
+                Try again
               </Button>
-            )}
-          </>
-        )}
+            </div>
+          ) : items.length === 0 ? (
+            <div className="gallery-empty">
+              <Camera size={36} strokeWidth={1} />
+              <p className="handwriting">Her first little frame belongs here.</p>
+              <p>
+                {isEditor
+                  ? "Upload your own photographs and videos. Nothing is added for you."
+                  : "A little collection of photos and videos is on its way."}
+              </p>
+            </div>
+          ) : (
+            <div className="gallery-grid">
+              {items.map((item, index) => (
+                <Button
+                  variant="tool"
+                  className="gallery-card"
+                  key={item.id}
+                  onClick={() => {
+                    setActive(item);
+                    setCaption(item.caption);
+                    setStatus("");
+                  }}
+                >
+                  <div className="gallery-card-media">
+                    <GalleryMedia item={item} first={index === 0} />
+                    {item.mime_type.startsWith("video/") && (
+                      <span className="gallery-video-tag">
+                        <Film size={13} /> VIDEO
+                      </span>
+                    )}
+                  </div>
+                  <span className="handwriting gallery-card-caption">
+                    {item.caption || item.filename}
+                  </span>
+                  <span className="gallery-card-meta">
+                    {formatGallerySize(item.byte_size)} · Original
+                  </span>
+                </Button>
+              ))}
+            </div>
+          )}
+          {gallery.hasNextPage && (
+            <Button
+              variant="paper"
+              disabled={gallery.isFetchingNextPage}
+              onClick={() => void gallery.fetchNextPage()}
+            >
+              {gallery.isFetchingNextPage ? "Opening more…" : "Show more originals"}
+            </Button>
+          )}
+        </>
         <Dialog.Root
-          open={isEditor && active !== null}
+          open={active !== null}
           onOpenChange={(open) => {
             if (!open) setActive(null);
           }}
@@ -283,9 +269,7 @@ export function GalleryPage() {
               <Dialog.Title className="handwriting">
                 {active?.caption || active?.filename}
               </Dialog.Title>
-              <Dialog.Description>
-                Your private original, kept at its uploaded quality.
-              </Dialog.Description>
+              <Dialog.Description>An original, kept at its uploaded quality.</Dialog.Description>
               {active && (
                 <>
                   <div className="gallery-full-media">
@@ -305,34 +289,40 @@ export function GalleryPage() {
                       Open original in a new tab
                     </a>
                   )}
-                  <label className="gallery-caption-label">
-                    A little caption (optional)
-                    <textarea
-                      value={caption}
-                      maxLength={1000}
-                      onChange={(event) => setCaption(event.target.value)}
-                    />
-                  </label>
-                  <div className="gallery-detail-actions">
-                    <Button
-                      variant="paper"
-                      disabled={saveCaption.isPending || remove.isPending}
-                      onClick={() => saveCaption.mutate()}
-                    >
-                      Save caption
-                    </Button>
-                    <Button
-                      variant="ink"
-                      disabled={remove.isPending || saveCaption.isPending}
-                      onClick={() => {
-                        if (window.confirm("Remove this original permanently from your gallery?"))
-                          remove.mutate(active);
-                      }}
-                    >
-                      <Trash2 size={15} />
-                      Remove original
-                    </Button>
-                  </div>
+                  {isEditor && (
+                    <>
+                      <label className="gallery-caption-label">
+                        A little caption (optional)
+                        <textarea
+                          value={caption}
+                          maxLength={1000}
+                          onChange={(event) => setCaption(event.target.value)}
+                        />
+                      </label>
+                      <div className="gallery-detail-actions">
+                        <Button
+                          variant="paper"
+                          disabled={saveCaption.isPending || remove.isPending}
+                          onClick={() => saveCaption.mutate()}
+                        >
+                          Save caption
+                        </Button>
+                        <Button
+                          variant="ink"
+                          disabled={remove.isPending || saveCaption.isPending}
+                          onClick={() => {
+                            if (
+                              window.confirm("Remove this original permanently from your gallery?")
+                            )
+                              remove.mutate(active);
+                          }}
+                        >
+                          <Trash2 size={15} />
+                          Remove original
+                        </Button>
+                      </div>
+                    </>
+                  )}
                   <p role="status">{status}</p>
                 </>
               )}

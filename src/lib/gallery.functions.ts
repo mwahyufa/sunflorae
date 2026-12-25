@@ -1,11 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { createClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import type { GalleryItem } from "./gallery";
 
 export const getGallery = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
   .inputValidator((value) =>
     z
       .object({
@@ -17,20 +17,26 @@ export const getGallery = createServerFn({ method: "GET" })
   )
   .handler(
     async ({
-      context,
       data,
     }): Promise<{ items: GalleryItem[]; next: { created_at: string; id: string } | null }> => {
       setResponseHeader("Cache-Control", "private, no-store");
-      const role = await context.supabase.rpc("has_role", {
-        _user_id: context.userId,
-        _role: "admin",
+      const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+      const client = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+        auth: { persistSession: false, autoRefreshToken: false },
+        global: {
+          fetch: (input, init) => {
+            const headers = new Headers(init?.headers);
+            if (headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
+            headers.set("apikey", key);
+            return fetch(input, { ...init, headers });
+          },
+        },
       });
-      if (role.error || !role.data)
-        throw new Error("This gallery is private to the scrapbook owner.");
-      let query = context.supabase
+      let query = client
         .from("gallery_items")
-        .select("*", { count: "exact" })
-        .eq("owner_id", context.userId)
+        .select("id,storage_path,filename,caption,mime_type,byte_size,created_at", {
+          count: "exact",
+        })
         .order("created_at", { ascending: false })
         .order("id", { ascending: false })
         .limit(24);
@@ -42,7 +48,7 @@ export const getGallery = createServerFn({ method: "GET" })
       if (result.error) throw new Error("Your gallery could not be opened. Please try again.");
       const rows = result.data ?? [];
       const signed = rows.length
-        ? await context.supabase.storage.from("rae-gallery").createSignedUrls(
+        ? await client.storage.from("rae-gallery").createSignedUrls(
             rows.map((row) => row.storage_path),
             3600,
           )

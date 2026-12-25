@@ -13,3 +13,6 @@
 
 - [x] Add a private photo-and-video gallery with original-quality multi-file uploads
 - [x] Verify real owner gallery uploads (including chunked uploads), original dimensions, video playback, captions, refresh persistence, removal, visitor gate, and mobile layout
+
+- [x] Make gallery viewing public while retaining owner-only uploads and edits
+- [x] Verify signed-out original-photo viewing, video playback, mobile layout, and real owner uploads/removal

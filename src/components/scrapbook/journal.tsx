@@ -57,7 +57,7 @@ export function JournalShell({ children }: { children: React.ReactNode }) {
             </Link>
           ))}
           <Link to="/gallery" onClick={() => setMenu(false)} className="editor-link">
-            Her private gallery
+            Her gallery
           </Link>
           <Link to="/admin" onClick={() => setMenu(false)} className="editor-link">
             Private editor

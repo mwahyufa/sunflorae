@@ -1,5 +1,5 @@
 import type { Database } from "@/integrations/supabase/types";
-export type GalleryItem = Database["public"]["Tables"]["gallery_items"]["Row"] & {
+export type GalleryItem = Omit<Database["public"]["Tables"]["gallery_items"]["Row"], "owner_id"> & {
   url: string | null;
 };
 export const GALLERY_MAX_BYTES = 2 * 1024 * 1024 * 1024;
