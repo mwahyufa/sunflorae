@@ -30,13 +30,6 @@ const configs: Record<ContentTable, { label: string; fields: Field[] }> = {
       { key: "content", label: "Your words", type: "long" },
     ],
   },
-  love_reasons: {
-    label: "Little things",
-    fields: [
-      { key: "message", label: "A little reason", type: "long" },
-      { key: "category", label: "Category" },
-    ],
-  },
   memories: {
     label: "Memories",
     fields: [
@@ -45,21 +38,6 @@ const configs: Record<ContentTable, { label: string; fields: Field[] }> = {
       { key: "description", label: "The little story", type: "long" },
       { key: "location", label: "Place (optional)" },
       { key: "category", label: "Category (optional)" },
-    ],
-  },
-  flowers: {
-    label: "Flower wishes",
-    fields: [
-      { key: "flower_name", label: "Wish name" },
-      { key: "flower_type", label: "Flower type" },
-      { key: "message", label: "The wish", type: "long" },
-    ],
-  },
-  comfort_notes: {
-    label: "Comfort notes",
-    fields: [
-      { key: "mood_category", label: "Kind of day" },
-      { key: "message", label: "A comforting note", type: "long" },
     ],
   },
   bucket_list: {
@@ -214,10 +192,6 @@ export function EditorPage() {
           return supabase
             .from("love_letters")
             .update({ ...base, title: text("title"), content: text("content") });
-        case "love_reasons":
-          return supabase
-            .from("love_reasons")
-            .update({ ...base, message: text("message"), category: text("category") });
         case "memories":
           return supabase.from("memories").update({
             ...base,
@@ -228,17 +202,6 @@ export function EditorPage() {
             category: text("category") || null,
             image_url: text("image_url") || null,
           });
-        case "flowers":
-          return supabase.from("flowers").update({
-            ...base,
-            flower_name: text("flower_name"),
-            flower_type: text("flower_type"),
-            message: text("message"),
-          });
-        case "comfort_notes":
-          return supabase
-            .from("comfort_notes")
-            .update({ ...base, mood_category: text("mood_category"), message: text("message") });
         case "bucket_list":
           return supabase.from("bucket_list").update({
             ...base,
@@ -471,15 +434,11 @@ export function EditorPage() {
         )}
       </div>
       <p className="editor-muted">
-        {table === "love_reasons"
-          ? "The initial notes are gentle samples. Replace them with things you genuinely appreciate about Rae."
-          : table === "memories"
-            ? "Add only real memories. Photos stay private until the memory is published. JPG, PNG, or WebP, up to 5 MB."
-            : table === "flowers"
-              ? "Flower types: daisy, tulip, lavender, rose, or cosmos."
-              : table === "love_letters"
-                ? "Page order 0 is the main letter; page order 1 is the final letter."
-                : ""}
+        {table === "memories"
+          ? "Add only real memories. Photos stay private until the memory is published. JPG, PNG, or WebP, up to 5 MB."
+          : table === "love_letters"
+            ? "Page order 0 is the main letter; page order 1 is the final letter."
+            : ""}
       </p>
       <p role="status" className={`editor-status ${error ? "error" : ""}`}>
         {status}

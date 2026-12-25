@@ -100,7 +100,7 @@ export function ChapterLayout({ index, children }: { index: number; children: Re
         </Button>
         <span>
           <BookOpen size={16} />
-          {String(index + 1).padStart(2, "0")} / 09
+          {String(index + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")}
         </span>
         {next ? (
           <Button variant="ink" asChild>

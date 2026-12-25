@@ -18,6 +18,7 @@ import { Route as GardenRouteImport } from './routes/garden'
 import { Route as LetterRouteImport } from './routes/letter'
 import { Route as LittleThingsRouteImport } from './routes/little-things'
 import { Route as MemoriesRouteImport } from './routes/memories'
+import { Route as MoviesRouteImport } from './routes/movies'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SurprisesRouteImport } from './routes/surprises'
 import { Route as WelcomeRouteImport } from './routes/welcome'
@@ -67,6 +68,11 @@ const MemoriesRoute = MemoriesRouteImport.update({
   path: '/memories',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MoviesRoute = MoviesRouteImport.update({
+  id: '/movies',
+  path: '/movies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/letter': typeof LetterRoute
   '/little-things': typeof LittleThingsRoute
   '/memories': typeof MemoriesRoute
+  '/movies': typeof MoviesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/surprises': typeof SurprisesRoute
   '/welcome': typeof WelcomeRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/letter': typeof LetterRoute
   '/little-things': typeof LittleThingsRoute
   '/memories': typeof MemoriesRoute
+  '/movies': typeof MoviesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/surprises': typeof SurprisesRoute
   '/welcome': typeof WelcomeRoute
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   '/letter': typeof LetterRoute
   '/little-things': typeof LittleThingsRoute
   '/memories': typeof MemoriesRoute
+  '/movies': typeof MoviesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/surprises': typeof SurprisesRoute
   '/welcome': typeof WelcomeRoute
@@ -138,6 +147,7 @@ export interface FileRouteTypes {
     | '/letter'
     | '/little-things'
     | '/memories'
+    | '/movies'
     | '/reset-password'
     | '/surprises'
     | '/welcome'
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/letter'
     | '/little-things'
     | '/memories'
+    | '/movies'
     | '/reset-password'
     | '/surprises'
     | '/welcome'
@@ -166,6 +177,7 @@ export interface FileRouteTypes {
     | '/letter'
     | '/little-things'
     | '/memories'
+    | '/movies'
     | '/reset-password'
     | '/surprises'
     | '/welcome'
@@ -181,6 +193,7 @@ export interface RootRouteChildren {
   LetterRoute: typeof LetterRoute
   LittleThingsRoute: typeof LittleThingsRoute
   MemoriesRoute: typeof MemoriesRoute
+  MoviesRoute: typeof MoviesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SurprisesRoute: typeof SurprisesRoute
   WelcomeRoute: typeof WelcomeRoute
@@ -251,6 +264,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MemoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/movies': {
+      id: '/movies'
+      path: '/movies'
+      fullPath: '/movies'
+      preLoaderRoute: typeof MoviesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -285,6 +305,7 @@ const rootRouteChildren: RootRouteChildren = {
   LetterRoute: LetterRoute,
   LittleThingsRoute: LittleThingsRoute,
   MemoriesRoute: MemoriesRoute,
+  MoviesRoute: MoviesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SurprisesRoute: SurprisesRoute,
   WelcomeRoute: WelcomeRoute,

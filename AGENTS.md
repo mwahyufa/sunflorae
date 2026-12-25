@@ -34,5 +34,5 @@ use the editor.
 - Keep editor permissions in user_roles, assigned only after verified owner-email authentication; client guards are presentation, database and storage policies enforce authorization.
 - Store uploaded photographs in the private scrapbook bucket; sign only published memory photos on the server so draft photos remain private.
 - Use shared botanical, envelope, and journal components with semantic paper tokens; distinct chapters have real routes to preserve navigation and page metadata.
-- Keep mood selections only in component state; never persist or analyze emotional choices.
+- Keep the shared film library in one table with separate watched and watchlist flags, so a title exists once and moves between lists by flipping flags; editor-only database policies guard every change.
 - Render butterfly decorations through the shared browser-safe Butterfly component with semantic CSS tokens so envelope seals and chapter motifs stay consistent.

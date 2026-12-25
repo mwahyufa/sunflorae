@@ -20,20 +20,15 @@ export const getScrapbook = createServerFn({ method: "GET" }).handler(
         },
       },
     });
-    const [settings, letters, reasons, memories, flowers, comfort, bucket, surprises] =
-      await Promise.all([
-        client.from("site_settings").select("*").eq("is_published", true).order("display_order"),
-        client.from("love_letters").select("*").eq("is_published", true).order("display_order"),
-        client.from("love_reasons").select("*").eq("is_published", true).order("display_order"),
-        client.from("memories").select("*").eq("is_published", true).order("display_order"),
-        client.from("flowers").select("*").eq("is_published", true).order("display_order"),
-        client.from("comfort_notes").select("*").eq("is_published", true).order("display_order"),
-        client.from("bucket_list").select("*").eq("is_published", true).order("display_order"),
-        client.from("surprises").select("*").eq("is_published", true).order("display_order"),
-      ]);
-    const failed = [settings, letters, reasons, memories, flowers, comfort, bucket, surprises].find(
-      (r) => r.error,
-    );
+    const [settings, letters, memories, bucket, surprises, titles] = await Promise.all([
+      client.from("site_settings").select("*").eq("is_published", true).order("display_order"),
+      client.from("love_letters").select("*").eq("is_published", true).order("display_order"),
+      client.from("memories").select("*").eq("is_published", true).order("display_order"),
+      client.from("bucket_list").select("*").eq("is_published", true).order("display_order"),
+      client.from("surprises").select("*").eq("is_published", true).order("display_order"),
+      client.from("watch_titles").select("*").order("created_at").order("id"),
+    ]);
+    const failed = [settings, letters, memories, bucket, surprises, titles].find((r) => r.error);
     if (failed?.error)
       throw new Error("These pages couldn’t be opened just now. Please try again.");
     const signedMemories = await Promise.all(
@@ -50,12 +45,10 @@ export const getScrapbook = createServerFn({ method: "GET" }).handler(
     return {
       site_settings: settings.data ?? [],
       love_letters: letters.data ?? [],
-      love_reasons: reasons.data ?? [],
       memories: signedMemories,
-      flowers: flowers.data ?? [],
-      comfort_notes: comfort.data ?? [],
       bucket_list: bucket.data ?? [],
       surprises: surprises.data ?? [],
+      watch_titles: titles.data ?? [],
     };
   },
 );

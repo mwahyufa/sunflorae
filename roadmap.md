@@ -6,3 +6,6 @@
 - [x] Assign verified owner email muhammadwahyu6405@gmail.com
 - [x] Weave Rae’s signature butterflies into the opening and shared chapter details
 - [x] Verify butterfly details and existing navigation on desktop and mobile
+- [x] Remove Little Things, The Garden and A Little Smile pages
+- [x] Add the shared movie library: watched gallery, watchlist, search, move to watched (owner-only editing)
+- [x] Verify the movie library as a visitor and with simulated owner controls (real owner sign-in not exercised)

@@ -8,6 +8,13 @@
       "when": 1796391548031,
       "tag": "0000_create_rae_scrapbook",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798208884485,
+      "tag": "0001_create_watch_titles",
+      "breakpoints": true
     }
   ]
 }

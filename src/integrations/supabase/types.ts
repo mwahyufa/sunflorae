@@ -308,6 +308,49 @@ export type Database = {
         }
         Relationships: []
       }
+      watch_titles: {
+        Row: {
+          created_at: string
+          external_id: string | null
+          id: string
+          is_watched: boolean
+          media_type: string
+          on_watchlist: boolean
+          poster_url: string | null
+          release_year: number | null
+          title: string
+          updated_at: string
+          watched_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          external_id?: string | null
+          id?: string
+          is_watched?: boolean
+          media_type?: string
+          on_watchlist?: boolean
+          poster_url?: string | null
+          release_year?: number | null
+          title: string
+          updated_at?: string
+          watched_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          external_id?: string | null
+          id?: string
+          is_watched?: boolean
+          media_type?: string
+          on_watchlist?: boolean
+          poster_url?: string | null
+          release_year?: number | null
+          title?: string
+          updated_at?: string
+          watched_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

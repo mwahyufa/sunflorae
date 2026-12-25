@@ -7,12 +7,9 @@ import {
   Check,
   Download,
   Heart,
-  Shuffle,
   Sparkles,
   Sun,
-  Moon,
   Coffee,
-  Smile,
   Leaf,
   Camera,
   X,
@@ -22,7 +19,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
 import { scrapbookQuery, chapters } from "@/lib/scrapbook";
 import welcomePhotoAsset from "@/assets/rae-welcome-portrait.jpg.asset.json";
-import { Botanical, GardenFlower } from "./botanical";
+import { Botanical } from "./botanical";
 import { Envelope } from "./envelope";
 import { Butterfly } from "./butterfly";
 import { ChapterLayout, PaperNote } from "./journal";
@@ -198,99 +195,12 @@ export function LetterPage() {
   );
 }
 
-export function ReasonsPage() {
-  const { data } = useSuspenseQuery(scrapbookQuery);
-  const [category, setCategory] = useState("All little things");
-  const [index, setIndex] = useState(0);
-  const [revealed, setRevealed] = useState(false);
-  const [seen, setSeen] = useState<string[]>([]);
-  const reasons = data.love_reasons.filter(
-    (r) => category === "All little things" || r.category === category,
-  );
-  const reason = reasons[index % Math.max(reasons.length, 1)];
-  function reveal() {
-    if (!reason) return;
-    setRevealed(true);
-    setSeen((s) => (s.includes(reason.id) ? s : [...s, reason.id]));
-  }
-  function advance(random = false) {
-    setIndex(
-      random
-        ? Math.floor(Math.random() * reasons.length)
-        : (index + 1) % Math.max(reasons.length, 1),
-    );
-    setRevealed(false);
-  }
-  return (
-    <ChapterLayout index={2}>
-      <div className="reason-toolbar">
-        <label className="eyebrow" htmlFor="category">
-          A LITTLE COLLECTION
-        </label>
-        <select
-          id="category"
-          value={category}
-          onChange={(e) => {
-            setCategory(e.target.value);
-            setIndex(0);
-            setRevealed(false);
-          }}
-        >
-          {["All little things", ...new Set(data.love_reasons.map((r) => r.category))].map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
-      </div>
-      <div className="reason-wrap">
-        <Botanical className="reason-botanical" />
-        <Button
-          variant="tool"
-          className={`reason-card ${revealed ? "reason-revealed" : ""}`}
-          onClick={reveal}
-          aria-label={revealed ? "Revealed reason" : "Reveal this little reason"}
-        >
-          <span className="handwriting reason-number">
-            No. {String(reason?.display_order ?? 0).padStart(3, "0")}
-          </span>
-          <span className="reason-message">
-            {revealed
-              ? (reason?.message ?? "More little notes are on their way.")
-              : "A little thing worth remembering…"}
-          </span>
-          <span className="reason-invitation">
-            {revealed ? reason?.category : "Turn this little note over"}
-            <Heart size={15} />
-          </span>
-        </Button>
-      </div>
-      <div className="reason-controls">
-        <Button variant="ink" onClick={() => advance(true)} disabled={!reasons.length}>
-          <Shuffle />A random little reason
-        </Button>
-        <Button variant="paper" onClick={() => advance()} disabled={!reasons.length}>
-          The next little thing
-          <ArrowRight />
-        </Button>
-      </div>
-      <p className="collection-progress">
-        {seen.length} of {data.love_reasons.length} little notes discovered
-      </p>
-      <progress
-        value={seen.length}
-        max={data.love_reasons.length || 1}
-        aria-label="Reasons discovered"
-      />
-      <p className="sample-caption">A collection of gentle sample notes, ready to make personal.</p>
-    </ChapterLayout>
-  );
-}
-
 export function MemoriesPage() {
   const { data } = useSuspenseQuery(scrapbookQuery);
   const [active, setActive] = useState<number | null>(null);
   const memory = active === null ? undefined : data.memories[active];
   return (
-    <ChapterLayout index={3}>
+    <ChapterLayout index={2}>
       {data.memories.length === 0 ? (
         <div className="memory-empty">
           <div className="empty-polaroid">
@@ -400,114 +310,12 @@ export function MemoriesPage() {
   );
 }
 
-export function GardenPage() {
-  const { data } = useSuspenseQuery(scrapbookQuery);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [opened, setOpened] = useState<string[]>([]);
-  const flower = data.flowers.find((f) => f.id === selected);
-  return (
-    <ChapterLayout index={4}>
-      <div className="garden-intro handwriting">
-        A little sunshine. A little hope. Something lovely to grow.
-      </div>
-      <div className="flower-garden">
-        {data.flowers.map((f) => (
-          <Button
-            variant="tool"
-            className={`flower-button ${opened.includes(f.id) ? "flower-bloomed" : ""}`}
-            key={f.id}
-            onClick={() => {
-              setSelected(f.id);
-              setOpened((o) => (o.includes(f.id) ? o : [...o, f.id]));
-            }}
-            aria-label={`Pick ${f.flower_name}`}
-          >
-            <GardenFlower />
-            <span>{f.flower_name}</span>
-          </Button>
-        ))}
-      </div>
-      <div className="garden-ground" />
-      <div className="garden-wish" aria-live="polite">
-        {flower ? (
-          <PaperNote>
-            <span className="eyebrow">{flower.flower_name}</span>
-            <p className="handwriting">{flower.message}</p>
-            <Heart size={17} />
-          </PaperNote>
-        ) : (
-          <p className="handwriting">Every flower holds a little wish for you.</p>
-        )}
-      </div>
-      <p className="collection-progress">
-        {opened.length} / {data.flowers.length} little wishes in bloom
-      </p>
-    </ChapterLayout>
-  );
-}
-
-const moodIcons = [Moon, Coffee, Sun, Smile, Heart];
-export function ComfortPage() {
-  const { data } = useSuspenseQuery(scrapbookQuery);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [hug, setHug] = useState(false);
-  const note = data.comfort_notes.find((n) => n.id === selected);
-  const name = data.site_settings[0]?.recipient_name ?? "Rae";
-  return (
-    <ChapterLayout index={5}>
-      <h2 className="mood-question">What kind of day are you having, {name}?</h2>
-      <div className="mood-options">
-        {data.comfort_notes.map((n, i) => {
-          const Icon = moodIcons[i % moodIcons.length] ?? Heart;
-          return (
-            <Button
-              key={n.id}
-              variant="tool"
-              className={`mood-choice ${selected === n.id ? "selected" : ""}`}
-              onClick={() => {
-                setSelected(n.id);
-                setHug(false);
-              }}
-            >
-              <Icon size={28} strokeWidth={1} />
-              <span>{n.mood_category}</span>
-            </Button>
-          );
-        })}
-      </div>
-      <div className="comfort-result" aria-live="polite">
-        {note ? (
-          <PaperNote key={note.id}>
-            <span className="eyebrow">A LITTLE NOTE FOR RIGHT NOW</span>
-            <p className="handwriting">{note.message}</p>
-            <Button variant="ink" onClick={() => setHug(true)}>
-              <Heart />
-              {hug ? "A little warmth, just for you" : "A little virtual hug"}
-            </Button>
-            {hug && (
-              <div className="virtual-hug">
-                <Heart size={36} strokeWidth={1} />
-                <span className="handwriting">You don’t have to do today alone.</span>
-              </div>
-            )}
-          </PaperNote>
-        ) : (
-          <div className="comfort-empty">
-            <Envelope small />
-            <p className="handwriting">A little note is waiting for you.</p>
-          </div>
-        )}
-      </div>
-    </ChapterLayout>
-  );
-}
-
 export function BucketPage() {
   const { data } = useSuspenseQuery(scrapbookQuery);
   const [marked, setMarked] = useState<string[]>([]);
   const [category, setCategory] = useState("All possibilities");
   return (
-    <ChapterLayout index={6}>
+    <ChapterLayout index={4}>
       <div className="bucket-heading">
         <span className="handwriting">No promises. No plans we have to keep.</span>
         <select
@@ -589,7 +397,7 @@ export function SurprisesPage() {
   const [egg, setEgg] = useState(false);
   const note = data.surprises.find((n) => n.id === selected);
   return (
-    <ChapterLayout index={7}>
+    <ChapterLayout index={5}>
       <div className="surprise-grid">
         {data.surprises.map((s, i) => (
           <Button
@@ -637,7 +445,7 @@ export function FinalPage() {
   const [open, setOpen] = useState(false);
   const letter = data.love_letters.find((l) => l.display_order === 1);
   return (
-    <ChapterLayout index={8}>
+    <ChapterLayout index={6}>
       {!open ? (
         <div className="final-envelope">
           <p className="handwriting">One last little note, {name}.</p>

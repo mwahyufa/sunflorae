@@ -5,15 +5,14 @@ import { getScrapbook } from "./scrapbook.functions";
 export const contentTables = [
   "site_settings",
   "love_letters",
-  "love_reasons",
   "memories",
-  "flowers",
-  "comfort_notes",
   "bucket_list",
   "surprises",
 ] as const;
 export type ContentTable = (typeof contentTables)[number];
-export type Content = { [K in ContentTable]: Database["public"]["Tables"][K]["Row"][] };
+export type Content = { [K in ContentTable]: Database["public"]["Tables"][K]["Row"][] } & {
+  watch_titles: Database["public"]["Tables"]["watch_titles"]["Row"][];
+};
 export const scrapbookQuery = queryOptions({
   queryKey: ["scrapbook"],
   queryFn: () => getScrapbook(),
@@ -33,28 +32,16 @@ export const chapters = [
     subtitle: "A few words I wanted you to keep.",
   },
   {
-    path: "/little-things",
-    title: "Little things about you",
-    short: "Little things",
-    subtitle: "A hundred little reminders that you are appreciated.",
-  },
-  {
     path: "/memories",
     title: "Our little memories",
     short: "Memories",
     subtitle: "Little moments. Lovely keepsakes.",
   },
   {
-    path: "/garden",
-    title: "A garden of little wishes",
-    short: "The garden",
-    subtitle: "A little wish, growing just for you.",
-  },
-  {
-    path: "/a-smile",
-    title: "For the heavier days",
-    short: "A little smile",
-    subtitle: "You don’t have to carry every day the same way.",
+    path: "/movies",
+    title: "Movies & TV Shows We’ve Watched Together",
+    short: "Movie nights",
+    subtitle: "A little collection of the stories we’ve enjoyed side by side.",
   },
   {
     path: "/bucket-list",
