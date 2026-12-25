@@ -47,7 +47,7 @@
   --petal: oklch(0.958 0.029 86);
   --sunflower-petal: oklch(0.83 0.135 86);
   --sunflower-outline: oklch(0.65 0.105 74);
-  --sunflower-center: oklch(0.40 0.058 48);
+  --sunflower-center: oklch(0.4 0.058 48);
   --sunflower-seed: oklch(0.72 0.075 76);
   --lavender: oklch(0.65 0.04 312);
   --butterfly-rose: oklch(0.77 0.08 18);
@@ -2532,5 +2532,275 @@ progress::-moz-progress-bar {
   }
   .poster-card:hover .poster-frame {
     transform: none;
+  }
+}
+
+/* A private cabinet of original photographs and little films. */
+.gallery-topline,
+.gallery-section-title,
+.gallery-detail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.gallery-topline {
+  color: var(--muted-foreground);
+  margin-bottom: 22px;
+  font-size: 12px;
+}
+.gallery-topline span,
+.gallery-original-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gallery-topline a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.gallery-upload {
+  text-align: center;
+  background: var(--paper);
+  border: 1px dashed var(--border);
+  padding: 36px 24px 26px;
+  box-shadow: var(--shadow-paper);
+}
+.gallery-dragging {
+  background: var(--secondary);
+  border-color: var(--rose);
+}
+.gallery-upload > svg {
+  color: var(--rose);
+}
+.gallery-upload h2,
+.gallery-locked h2 {
+  font-size: 34px;
+  font-weight: 400;
+  margin: 10px 0;
+}
+.gallery-upload > p {
+  line-height: 1.7;
+}
+.gallery-upload-note {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  max-width: 670px;
+  margin: 16px auto 0;
+}
+.gallery-file-input {
+  display: none;
+}
+.gallery-progress {
+  display: grid;
+  gap: 10px;
+  max-width: 460px;
+  margin: 22px auto 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.gallery-progress progress {
+  width: 100%;
+  accent-color: var(--rose);
+}
+.gallery-status {
+  min-height: 22px;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.gallery-section-title {
+  border-bottom: 1px solid var(--border);
+  margin: 32px 0 24px;
+  padding-bottom: 8px;
+}
+.gallery-section-title h2 {
+  font-size: 32px;
+  font-weight: 400;
+  margin: 0;
+}
+.gallery-empty {
+  text-align: center;
+  padding: 60px 16px;
+  color: var(--muted-foreground);
+}
+.gallery-empty .handwriting {
+  font-size: 28px;
+}
+.gallery-grid {
+  columns: 3;
+  column-gap: 22px;
+  margin-bottom: 32px;
+}
+.gallery-card {
+  width: 100%;
+  display: inline-flex;
+  flex-direction: column;
+  height: auto;
+  white-space: normal;
+  break-inside: avoid;
+  margin: 0 0 22px;
+  padding: 10px 10px 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow-paper);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  text-align: center;
+}
+.gallery-card-media {
+  position: relative;
+  width: 100%;
+  min-height: 120px;
+  background: var(--muted);
+}
+.gallery-card-media img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+}
+.gallery-card-caption {
+  display: block;
+  width: 100%;
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 12px 0 5px;
+  overflow-wrap: anywhere;
+}
+.gallery-card-meta {
+  font-size: 10px;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.gallery-media-fallback {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--olive);
+  padding: 24px;
+  text-align: center;
+}
+.gallery-media-fallback .handwriting {
+  font-size: 24px;
+}
+.gallery-video-tag {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--paper);
+  padding: 6px 8px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.gallery-locked {
+  max-width: 620px;
+  margin: 20px auto 70px;
+  text-align: center;
+  padding: 50px;
+}
+.gallery-locked p {
+  line-height: 1.8;
+  margin-bottom: 26px;
+}
+.gallery-lightbox {
+  position: fixed;
+  z-index: 101;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  padding: 26px;
+  width: min(840px, calc(100vw - 28px));
+  max-height: 92dvh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-soft);
+}
+.gallery-lightbox h2 {
+  font-size: 30px;
+  font-weight: 400;
+  margin: 0 36px 8px 0;
+  overflow-wrap: anywhere;
+}
+.gallery-lightbox > p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.gallery-full-media {
+  background: var(--muted);
+  margin: 20px 0 12px;
+  min-height: 140px;
+}
+.gallery-full-media img,
+.gallery-full-media video {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  max-height: 52dvh;
+  object-fit: contain;
+}
+.gallery-original-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 12px;
+  margin: 12px 0;
+}
+.gallery-caption-label {
+  display: grid;
+  gap: 10px;
+  font-size: 12px;
+  margin: 16px 0;
+}
+.gallery-caption-label textarea {
+  font: inherit;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  padding: 12px;
+  min-height: 78px;
+  width: 100%;
+  resize: vertical;
+}
+@media (max-width: 700px) {
+  .gallery-grid {
+    columns: 2;
+    column-gap: 12px;
+  }
+  .gallery-card {
+    margin-bottom: 12px;
+    padding: 7px 7px 14px;
+  }
+  .gallery-card-media img {
+    height: 200px;
+  }
+  .gallery-media-fallback {
+    min-height: 200px;
+    padding: 16px;
+  }
+  .gallery-upload {
+    padding: 28px 16px;
+  }
+  .gallery-locked {
+    padding: 40px 24px;
+  }
+}
+@media (max-width: 420px) {
+  .gallery-card-media img {
+    height: 160px;
+  }
+  .gallery-media-fallback {
+    min-height: 160px;
+  }
+  .gallery-card-caption {
+    font-size: 20px;
+  }
+  .gallery-lightbox {
+    padding: 20px;
   }
 }

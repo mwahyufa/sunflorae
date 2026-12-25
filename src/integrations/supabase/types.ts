@@ -116,6 +116,40 @@ export type Database = {
         }
         Relationships: []
       }
+      gallery_items: {
+        Row: {
+          byte_size: number
+          caption: string
+          created_at: string
+          filename: string
+          id: string
+          mime_type: string
+          owner_id: string
+          storage_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          byte_size: number
+          caption?: string
+          created_at?: string
+          filename: string
+          id?: string
+          mime_type: string
+          owner_id: string
+          storage_path: string
+        }
+        Update: {
+          byte_size?: number
+          caption?: string
+          created_at?: string
+          filename?: string
+          id?: string
+          mime_type?: string
+          owner_id?: string
+          storage_path?: string
+        }
+        Relationships: []
+      }
       love_letters: {
         Row: {
           content: string

@@ -14,6 +14,7 @@ import { Route as ASmileRouteImport } from './routes/a-smile'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BucketListRouteImport } from './routes/bucket-list'
 import { Route as FinalRouteImport } from './routes/final'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GardenRouteImport } from './routes/garden'
 import { Route as LetterRouteImport } from './routes/letter'
 import { Route as LittleThingsRouteImport } from './routes/little-things'
@@ -46,6 +47,11 @@ const BucketListRoute = BucketListRouteImport.update({
 const FinalRoute = FinalRouteImport.update({
   id: '/final',
   path: '/final',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GardenRoute = GardenRouteImport.update({
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/bucket-list': typeof BucketListRoute
   '/final': typeof FinalRoute
+  '/gallery': typeof GalleryRoute
   '/garden': typeof GardenRoute
   '/letter': typeof LetterRoute
   '/little-things': typeof LittleThingsRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/bucket-list': typeof BucketListRoute
   '/final': typeof FinalRoute
+  '/gallery': typeof GalleryRoute
   '/garden': typeof GardenRoute
   '/letter': typeof LetterRoute
   '/little-things': typeof LittleThingsRoute
@@ -126,6 +134,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/bucket-list': typeof BucketListRoute
   '/final': typeof FinalRoute
+  '/gallery': typeof GalleryRoute
   '/garden': typeof GardenRoute
   '/letter': typeof LetterRoute
   '/little-things': typeof LittleThingsRoute
@@ -143,6 +152,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/bucket-list'
     | '/final'
+    | '/gallery'
     | '/garden'
     | '/letter'
     | '/little-things'
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/bucket-list'
     | '/final'
+    | '/gallery'
     | '/garden'
     | '/letter'
     | '/little-things'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/bucket-list'
     | '/final'
+    | '/gallery'
     | '/garden'
     | '/letter'
     | '/little-things'
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   BucketListRoute: typeof BucketListRoute
   FinalRoute: typeof FinalRoute
+  GalleryRoute: typeof GalleryRoute
   GardenRoute: typeof GardenRoute
   LetterRoute: typeof LetterRoute
   LittleThingsRoute: typeof LittleThingsRoute
@@ -234,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/final'
       fullPath: '/final'
       preLoaderRoute: typeof FinalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/garden': {
@@ -301,6 +321,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   BucketListRoute: BucketListRoute,
   FinalRoute: FinalRoute,
+  GalleryRoute: GalleryRoute,
   GardenRoute: GardenRoute,
   LetterRoute: LetterRoute,
   LittleThingsRoute: LittleThingsRoute,

@@ -381,7 +381,10 @@ export function EditorPage() {
           <span className="eyebrow">THE PRIVATE LITTLE DESK</span>
           <h1>Make it personal.</h1>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
+          <Button variant="ink" asChild>
+            <Link to="/gallery">Her gallery</Link>
+          </Button>
           <Button variant="ink" asChild>
             <Link to="/welcome">
               <Eye />
